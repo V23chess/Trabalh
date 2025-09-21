@@ -1,0 +1,368 @@
+import React, { useState } from 'react';
+import { Button } from "/components/ui/button";
+import {
+  Card,
+  CardContent,
+  CardDescription,
+  CardFooter,
+  CardHeader,
+  CardTitle,
+} from "/components/ui/card";
+
+const AnfibiosWebsite = () => {
+  const [currentSection, setCurrentSection] = useState('introducao');
+
+  const navigateToSection = (section: string) => {
+    setCurrentSection(section);
+    window.scrollTo(0, 0);
+  };
+
+  const renderSection = () => {
+    switch (currentSection) {
+      case 'introducao':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-3xl font-bold text-primary">Introdução aos Anfíbios</h2>
+            <p className="text-foreground">
+              Os anfíbios são animais vertebrados que representam uma transição evolutiva crucial 
+              entre os animais aquáticos e terrestres. Seu nome deriva do grego "amphi" (duplo) e 
+              "bios" (vida), referindo-se à sua capacidade de viver tanto na água quanto na terra.
+            </p>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-8">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Hipóteses de Desenvolvimento</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>A evolução dos anfíbios a partir de peixes sarcopterígios ocorreu durante 
+                  o período Devoniano, há aproximadamente 370 milhões de anos. As principais 
+                  adaptações incluíram o desenvolvimento de pulmões e membros para locomoção terrestre.</p>
+                </CardContent>
+              </Card>
+              
+              <Card>
+                <CardHeader>
+                  <CardTitle>Objetivo Geral</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>Compreender a biologia, ecologia e importância dos anfíbios nos ecossistemas, 
+                  além de destacar suas adaptações únicas que permitiram a conquista do ambiente terrestre.</p>
+                </CardContent>
+              </Card>
+            </div>
+
+            <Card className="mt-6">
+              <CardHeader>
+                <CardTitle>Metodologia</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p>Este estudo baseia-se em pesquisa bibliográfica de fontes científicas consolidadas, 
+                observação de espécimes em habitat natural e cativeiro, e análise comparativa das 
+                características morfológicas e fisiológicas das diferentes ordens de anfíbios.</p>
+              </CardContent>
+            </Card>
+
+            <div className="mt-8 bg-muted p-6 rounded-lg">
+              <h3 className="text-xl font-semibold mb-4">Imagem Illustrativa</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                  <img 
+                    src="https://placeholder-image-service.onrender.com/image/400x300?prompt=Evolutionary transition from fish to amphibian showing anatomical changes&id=intro-evolution-1" 
+                    alt="Transição evolutiva de peixe para anfíbio mostrando mudanças anatômicas importantes" 
+                    className="w-full rounded-lg"
+                  />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <p className="text-muted-foreground mb-4">
+                    Explore mais sobre as características específicas dos anfíbios navegando pelas seções abaixo.
+                  </p>
+                  <Button onClick={() => navigateToSection('caracteristicas')}>
+                    Ver Características
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'caracteristicas':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-3xl font-bold text-primary">Características dos Anfíbios</h2>
+            
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Onde Vivem</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>Os anfíbios habitam ambientes úmidos próximos a corpos d'água como lagos, 
+                  rios e brejos. Algumas espécies adaptaram-se a ambientes mais secos, mas 
+                  dependem da água para reprodução.</p>
+                </CardContent>
+                <CardFooter>
+                  <img 
+                    src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Amphibian habitat with frogs near pond and vegetation&id=habitat-1" 
+                    alt="Habitat natural de anfíbios mostrando lago com vegetação aquática" 
+                    className="w-full rounded"
+                  />
+                </CardFooter>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Respiração</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>Os anfíbios possuem respiração cutânea (pele), branquial (larvas) e pulmonar (adultos). 
+                  A pele úmida e vascularizada permite trocas gasosas, sendo crucial para espécies que 
+                  dependem dessa respiração complementar.</p>
+                </CardContent>
+                <CardFooter>
+                  <img 
+                    src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Amphibian respiratory system showing skin lungs and gills&id=respiration-1" 
+                    alt="Sistema respiratório de anfíbios mostrando pele, pulmões e brânquias" 
+                    className="w-full rounded"
+                  />
+                </CardFooter>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Reprodução</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>A reprodução é geralmente ovípara com fecundação externa na água. 
+                  O desenvolvimento inclui metamorfose completa: ovo → larva aquática (girino) → adulto terrestre.</p>
+                </CardContent>
+                <CardFooter>
+                  <img 
+                    src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Amphibian life cycle from egg to tadpole to adult frog&id=reproduction-1" 
+                    alt="Ciclo de vida dos anfíbios mostrando ovo, girino e adulto" 
+                    className="w-full rounded"
+                  />
+                </CardFooter>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Temperatura Corporal</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>São animais ectotérmicos (de "sangue frio"), meaning their body temperature 
+                  varies with the environment. Regulam sua temperatura através do comportamento 
+                  (exposição ao sol ou sombra).</p>
+                </CardContent>
+                <CardFooter>
+                  <img 
+                    src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Frog basking in sunlight to regulate body temperature&id=temperature-1" 
+                    alt="Rã regulando temperatura corporal através de comportamento termorregulador" 
+                    className="w-full rounded"
+                  />
+                </CardFooter>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Alimentação</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>As larvas são geralmente herbívoras ou detritívoras, enquanto os adultos 
+                  são carnívoros, alimentando-se de insetos, vermes, pequenos crustáceos e 
+                  até pequenos vertebrados.</p>
+                </CardContent>
+                <CardFooter>
+                  <img 
+                    src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Frog catching insect with long tongue feeding behavior&id=feeding-1" 
+                    alt="Rã capturando inseto com língua demonstrando comportamento alimentar" 
+                    className="w-full rounded"
+                  />
+                </CardFooter>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Pele e Cobertura Corporal</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>A pele é lisa, úmida, glandular e sem escamas. Contém glândulas mucosas 
+                  (para umidade) e granulosas (veneno). A coloração varia e pode servir para 
+                  camuflagem ou advertência.</p>
+                </CardContent>
+                <CardFooter>
+                  <img 
+                    src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Close up of amphibian skin showing texture and moisture&id=skin-1" 
+                    alt="Close-up da pele de anfíbio mostrando textura úmida e glândulas" 
+                    className="w-full rounded"
+                  />
+                </CardFooter>
+              </Card>
+            </div>
+
+            <div className="mt-8 bg-muted p-6 rounded-lg">
+              <h3 className="text-xl font-semibold mb-4">Exemplo: Rã Verde</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <img 
+                    src="https://placeholder-image-service.onrender.com/image/400x300?prompt=Green tree frog on leaf with detailed anatomy&id=frog-example-1" 
+                    alt="Rã verde exemplar mostrando anatomia detalhada e coloração característica" 
+                    className="w-full rounded-lg"
+                  />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <p className="text-muted-foreground mb-4">
+                    A rã verde (Lithobates clamitans) é um exemplo clássico de anuro. Possui 
+                    membranas interdigitais, pele lisa e úmida, e é excelente saltadora.
+                  </p>
+                  <Button onClick={() => navigateToSection('curiosidades')}>
+                    Descobrir Curiosidades
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      case 'curiosidades':
+        return (
+          <div className="space-y-6">
+            <h2 className="text-3xl font-bold text-primary">Curiosidades sobre Anfíbios</h2>
+            
+            <Card className="mb-6">
+              <CardHeader>
+                <CardTitle>Fatos Interessantes</CardTitle>
+              </CardHeader>
+              <CardContent className="space-y-4">
+                <p>• Algumas espécies de sapos podem congelar durante o inverno e "ressuscitar" na primavera</p>
+                <p>• O sapo mais venenoso do mundo é o Phyllobates terribilis, com veneno suficiente para matar 10 adultos</p>
+                <p>• Algumas rãs podem saltar até 20 vezes o comprimento do próprio corpo</p>
+                <p>• Os anfíbios são bioindicadores da saúde ambiental</p>
+                <p>• A maior salamandra do mundo (Andrias davidianus) pode atingir 1,8m de comprimento</p>
+              </CardContent>
+            </Card>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Adaptações Notáveis</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>Os anfíbios desenvolveram adaptações incríveis como:</p>
+                  <ul className="list-disc list-inside mt-2 space-y-1">
+                    <li>Pele permeável para respiração cutânea</li>
+                    <li>Ouvidos especializados para detectar vibrações</li>
+                    <li>Línguas protráteis para capturar presas</li>
+                    <li>Mimetismo e coloração de advertência</li>
+                  </ul>
+                </CardContent>
+                <CardFooter>
+                  <img 
+                    src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Amphibian adaptations including tongue extension and camouflage&id=adaptations-1" 
+                    alt="Adaptações dos anfíbios incluindo extensão de língua e camuflagem" 
+                    className="w-full rounded"
+                  />
+                </CardFooter>
+              </Card>
+
+              <Card>
+                <CardHeader>
+                  <CardTitle>Importância Ecológica</CardTitle>
+                </CardHeader>
+                <CardContent>
+                  <p>Os anfíbios desempenham papéis cruciais nos ecossistemas:</p>
+                  <ul className="list-disc list-inside mt-2 space-y-1">
+                    <li>Controlam populações de insetos</li>
+                    <li>Servem como alimento para outros animais</li>
+                    <li>Indicam a qualidade ambiental</li>
+                    <li>Participam de ciclos nutrientes</li>
+                  </ul>
+                </CardContent>
+                <CardFooter>
+                  <img 
+                    src="https://placeholder-image-service.onrender.com/image/300x200?prompt=Ecological importance of amphibians in food chain&id=ecology-1" 
+                    alt="Importância ecológica dos anfíbios na cadeia alimentar" 
+                    className="w-full rounded"
+                  />
+                </CardFooter>
+              </Card>
+            </div>
+
+            <div className="mt-8 bg-muted p-6 rounded-lg">
+              <h3 className="text-xl font-semibold mb-4">Conservação</h3>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <img 
+                    src="https://placeholder-image-service.onrender.com/image/400x300?prompt=Amphibian conservation efforts and habitat protection&id=conservation-1" 
+                    alt="Esforços de conservação de anfíbios e proteção de habitat" 
+                    className="w-full rounded-lg"
+                  />
+                </div>
+                <div className="flex flex-col justify-center">
+                  <p className="text-muted-foreground mb-4">
+                    Muitas espécies de anfíbios enfrentam ameaças como perda de habitat, 
+                    mudanças climáticas e doenças. Sua conservação é vital para a saúde dos ecossistemas.
+                  </p>
+                  <Button onClick={() => navigateToSection('introducao')}>
+                    Voltar ao Início
+                  </Button>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+
+      default:
+        return <div>Seção não encontrada</div>;
+    }
+  };
+
+  return (
+    <div className="min-h-screen bg-background text-foreground">
+      <header className="bg-primary text-primary-foreground py-6">
+        <div className="container mx-auto px-4">
+          <h1 className="text-4xl font-bold text-center">Mundo dos Anfíbios</h1>
+          <p className="text-center mt-2">Explorando a fascinante vida entre a água e a terra</p>
+        </div>
+      </header>
+
+      <nav className="bg-secondary py-4 sticky top-0 z-10">
+        <div className="container mx-auto px-4 flex flex-wrap justify-center gap-2">
+          <Button 
+            variant={currentSection === 'introducao' ? 'default' : 'outline'} 
+            onClick={() => navigateToSection('introducao')}
+            className="mb-2"
+          >
+            Introdução
+          </Button>
+          <Button 
+            variant={currentSection === 'caracteristicas' ? 'default' : 'outline'} 
+            onClick={() => navigateToSection('caracteristicas')}
+            className="mb-2"
+          >
+            Características
+          </Button>
+          <Button 
+            variant={currentSection === 'curiosidades' ? 'default' : 'outline'} 
+            onClick={() => navigateToSection('curiosidades')}
+            className="mb-2"
+          >
+            Curiosidades
+          </Button>
+        </div>
+      </nav>
+
+      <main className="container mx-auto px-4 py-8">
+        {renderSection()}
+      </main>
+
+      <footer className="bg-muted py-6 mt-12">
+        <div className="container mx-auto px-4 text-center">
+          <p className="text-muted-foreground">© 2024 Site Educativo sobre Anfíbios</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default AnfibiosWebsite;
